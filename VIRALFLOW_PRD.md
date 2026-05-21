@@ -1,0 +1,323 @@
+# ViralFlow — PRD (Product Requirements Document)
+
+**What it is:** A local, fully free AI-powered workflow that helps a TikTok creator
+(lip syncs + fit checks) go viral consistently — by finding trends, analyzing viral
+videos with a vision model, and coaching your own content before you post.
+
+**Powered by:** Python, Playwright, yt-dlp, Claude (vision + AI), n8n (optional).
+**Cost:** $0 forever. Everything runs on your own machine.
+
+---
+
+## How the Full Workflow Works (Big Picture)
+
+```
+Morning Brief
+    │
+    ├── Module 1: Trend Radar  ──▶  today's hashtags + caption templates
+    ├── Module 2: Sound Scout  ──▶  rising sounds for lipsync / fit check
+    └── Module 3: Post Timer   ──▶  best times to post today
+
+        ▼
+Plan your video using the brief
+
+        ▼
+Module 4: Video Spy
+    └── Paste a viral TikTok URL
+    └── AI downloads + watches it
+    └── Returns: hook breakdown, length, what to copy, step-by-step instructions
+
+        ▼
+You film your video
+
+        ▼
+Module 5: Video Coach
+    └── Upload your video
+    └── AI watches it and critiques it
+    └── Returns: hook score, length fix, energy feedback, what to reshoot
+
+        ▼
+Post at the time Post Timer recommended
+Repeat 3–5x per week
+```
+
+---
+
+## Module 1 — Trend Radar
+
+**Purpose:** Find what hashtags, topics, and caption styles are trending TODAY in
+your niche (fashion, lipsync, fit check) so every video you post is timed correctly.
+
+**How it works:**
+1. Playwright opens TikTok Creative Center (no login needed)
+2. Scrapes top trending hashtags filtered by your region and niche
+3. Also scrapes Tokchart for hashtag view counts and momentum direction
+4. Claude reads the raw data and outputs a ranked, ready-to-use brief
+
+**Output (example):**
+```
+TODAY'S TREND BRIEF — 21 May 2026
+
+Top Hashtags for Fit Check:
+  1. #fitcheckvibes      — 42M views today, RISING ▲
+  2. #OOTD               — 310M total, STABLE →
+  3. #outfitinspo        — 18M views today, RISING ▲
+
+Caption Templates (Claude-generated, ready to copy):
+  • "pov: you said it was too much but i wore it anyway 🫦 #fitcheck #OOTD"
+  • "rate this fit 1–10 👇 #fitcheckvibes #outfitinspo"
+  • "the girls that get it, get it 🤍 #OOTD #fitcheck"
+```
+
+**File:** `workflow/trend_radar.py`
+**Tools:** Playwright (scraping), Claude (ranking + caption writing)
+
+---
+
+## Module 2 — Sound Scout
+
+**Purpose:** Find trending TikTok sounds that are **rising but not yet saturated** —
+the sweet spot for maximum algorithm push. Matched to your content type.
+
+**How it works:**
+1. Playwright opens Tokchart and TikTok Creative Center sounds tab
+2. Scrapes sound name, current views, weekly growth rate
+3. Claude filters for: rising sounds, sounds that match lipsync/fit check energy,
+   sounds not yet overused
+4. Returns a ranked list with a recommendation for each
+
+**Output (example):**
+```
+TODAY'S SOUND BRIEF — 21 May 2026
+
+Best for Lip Sync:
+  1. "Espresso - Sabrina Carpenter (sped up)"
+     Views: 2.1M this week | Trend: RISING FAST ▲▲ | Use it TODAY
+  2. "Von Dutch - Charli xcx"
+     Views: 890K this week | Trend: RISING ▲ | Good for 2–3 more days
+
+Best for Fit Check:
+  1. "Girl of the Year - bbno$"
+     Views: 1.4M this week | Trend: RISING ▲▲ | Perfect fit check energy
+  2. "MONTAGEM DA GLOCK (phonk)"
+     Views: 620K this week | Trend: RISING ▲ | High energy reveal
+
+AVOID (already peaked):
+  - "Big Dawgs - Hanumankind"  |  Trend: DECLINING ▼
+```
+
+**File:** `workflow/sound_scout.py`
+**Tools:** Playwright (scraping Tokchart + TikTok Creative Center), Claude (filtering + ranking)
+
+---
+
+## Module 3 — Post Timer
+
+**Purpose:** Find the exact times YOUR niche audience is most active so your videos
+get pushed to the most people right after posting.
+
+**How it works:**
+1. Playwright scrapes timestamps of the top 20 most-viewed videos this week
+   in hashtags: #fitcheck, #lipsync, #OOTD
+2. Extracts when each video was posted (time + day)
+3. Claude finds the pattern — which day/time combos appear most in top viral videos
+4. Generates a weekly posting calendar for you
+
+**Output (example):**
+```
+YOUR POSTING CALENDAR — Week of 21 May 2026
+
+Best windows (based on viral video analysis in your niche):
+  Tuesday    7:00 PM – 8:00 PM   ⭐⭐⭐ highest
+  Wednesday  6:30 PM – 7:30 PM   ⭐⭐⭐ highest
+  Thursday   7:00 PM – 9:00 PM   ⭐⭐⭐ highest
+  Friday     5:00 PM – 7:00 PM   ⭐⭐
+  Sunday     8:00 PM – 9:30 PM   ⭐⭐
+
+Recommended schedule this week:
+  Wed 21 May  →  post at 7:00 PM
+  Thu 22 May  →  post at 7:30 PM
+  Sat 24 May  →  post at 8:00 PM
+```
+
+**File:** `workflow/post_timer.py`
+**Tools:** Playwright (scraping viral video timestamps), Claude (pattern analysis)
+
+---
+
+## Module 4 — Video Spy (Vision Analysis)
+
+**Purpose:** You paste a viral TikTok URL. The AI downloads it, watches every frame,
+and tells you exactly what the video is doing and how to make your own version of it.
+
+**How it works:**
+1. `yt-dlp` downloads the video from the TikTok URL (free, open source)
+2. Python extracts key frames at: 0s, 1s, 2s, 3s, midpoint, end
+3. Claude Vision receives the frames + audio transcript (via Whisper if available,
+   or Claude reads captions if present)
+4. Claude returns a fully structured breakdown
+
+**Output (example):**
+```
+VIDEO SPY REPORT
+Source: [tiktok.com/...]
+Views: 4.2M  |  Likes: 890K  |  Duration: 11s
+
+HOOK ANALYSIS (first 3 seconds):
+  Frame 0–1s: Creator already mid-expression, eyes wide, pointing at outfit
+  Frame 1–2s: Quick spin to show full fit, beat drop hits exactly on spin
+  Frame 2–3s: Text overlay fades in: "she said this was too much 😭"
+  Hook type: Curiosity gap + visual reveal
+  Hook strength: STRONG ✅
+
+VIDEO STRUCTURE:
+  0–3s  : Hook (outfit reveal + text)
+  3–8s  : Main content (slow walk, second angle)
+  8–11s : Ending freeze on best angle
+  Length verdict: 11 seconds — PERFECT for fit check
+
+SOUND:
+  Sound: "Girl of the Year - bbno$"
+  Key sync moment: spin lands exactly on the beat drop at 1.8s
+  Why it works: upbeat energy matches the confidence of the outfit
+
+WHAT MAKES IT VIRAL:
+  ✅ Curiosity gap in text ("she said this was too much")
+  ✅ Full outfit shown clearly
+  ✅ Beat-synced transition
+  ✅ Under 15 seconds (easy to rewatch)
+  ✅ Ends on a strong frame
+
+HOW TO MAKE YOUR VERSION:
+  1. Start already in the outfit, mid-movement — do NOT start standing still
+  2. Pick a sound with a beat drop around 1.5–2s in
+  3. Time your spin/reveal to land exactly on that beat drop
+  4. Add text overlay: write something that makes people curious or want to comment
+  5. Keep it 10–12 seconds
+  6. Film near a window (natural light, not ring light — softer look)
+  7. Film at 7:00 PM tonight (see Post Timer)
+```
+
+**File:** `workflow/video_spy.py`
+**Tools:** yt-dlp (download), Python (frame extraction), Claude Vision (analysis)
+
+---
+
+## Module 5 — Video Coach (Critique Your Video)
+
+**Purpose:** You upload your own video before posting. The AI watches it and gives
+you specific, actionable feedback so you don't post something that won't perform.
+
+**How it works:**
+1. You provide path to your video file (or upload via simple local UI)
+2. Same frame extraction pipeline as Video Spy
+3. Claude Vision analyzes YOUR video — but now in critique mode
+4. Compared against patterns found from viral videos in your niche
+
+**Output (example):**
+```
+VIDEO COACH REPORT
+Your file: my_fitcheck_21may.mp4
+Duration: 18 seconds
+
+HOOK (first 3 seconds): ⚠️ WEAK
+  Issue: You start standing still for 1.2 seconds before moving
+  Fix: Cut the first 1.2 seconds — start on the movement, not before it
+
+LENGTH: ⚠️ TOO LONG
+  Your video: 18 seconds
+  Viral benchmark for fit checks: 10–13 seconds
+  Fix: Cut the section from 12s–16s (the second slow-motion walk)
+       It adds no new information and kills completion rate
+
+ENERGY / EXPRESSIONS: ✅ GOOD
+  Your expressions match the sound energy well
+  Eye contact with camera is strong throughout — keep this
+
+SOUND SYNC: ⚠️ NEEDS FIX
+  Beat drop hits at 2.1s but your reveal happens at 3.4s
+  Fix: Trim 1.3 seconds from the start so the reveal lands on the beat
+
+TEXT OVERLAY: ❌ MISSING
+  No text overlay detected
+  Fix: Add a curiosity-gap caption — example: "would you wear this?"
+       Place it at 0.5s so it's visible during the hook
+
+OVERALL SCORE: 6/10
+READY TO POST: No — fix hook, length, and add text overlay first
+ESTIMATED IMPACT OF FIXES: could increase completion rate by ~30%
+```
+
+**File:** `workflow/video_coach.py`
+**Tools:** Python (frame extraction), Claude Vision (critique)
+
+---
+
+## Daily Brief Orchestrator
+
+**Purpose:** One command runs Modules 1–3 every morning and delivers a single
+combined brief so you know exactly what to do today.
+
+```bash
+./workflow/daily_brief.sh
+```
+
+Runs: Trend Radar + Sound Scout + Post Timer → outputs one `daily_brief.md` file
+
+Can be scheduled with cron (Linux/Mac) or Task Scheduler (Windows) to run
+automatically every morning at 9 AM.
+
+**File:** `workflow/daily_brief.sh`
+
+---
+
+## Tech Stack
+
+| Tool | Purpose | Cost |
+|------|---------|------|
+| Python 3 | Core scripting | Free |
+| Playwright | Scrape TikTok Creative Center, Tokchart | Free |
+| yt-dlp | Download TikTok videos for analysis | Free |
+| Claude (via Claude Code) | Vision analysis + AI reasoning | Already have |
+| n8n (optional) | Automate daily brief scheduling | Free (self-hosted) |
+| cron / Task Scheduler | Run daily brief automatically | Free (built-in OS) |
+
+---
+
+## Files to Build
+
+```
+workflow/
+├── trend_radar.py       # Module 1
+├── sound_scout.py       # Module 2
+├── post_timer.py        # Module 3
+├── video_spy.py         # Module 4
+├── video_coach.py       # Module 5
+├── daily_brief.sh       # Orchestrator
+├── requirements.txt     # Python dependencies
+└── config.py            # Your niche settings (region, content type)
+```
+
+---
+
+## What You Configure Once
+
+In `config.py` you set:
+- Your region (e.g. UK, US)
+- Your content type (lipsync, fit check)
+- Your niche keywords (fashion, outfit, style)
+- Your preferred posting days
+
+Everything else is automatic.
+
+---
+
+## Build Order
+
+1. `requirements.txt` + `config.py` — foundation
+2. Module 1: Trend Radar — most immediately useful
+3. Module 2: Sound Scout — second most useful
+4. Module 4: Video Spy — highest impact (vision analysis)
+5. Module 5: Video Coach — depends on Video Spy pipeline
+6. Module 3: Post Timer — scraping-heavy, build last
+7. `daily_brief.sh` — ties 1+2+3 together
