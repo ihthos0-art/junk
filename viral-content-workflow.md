@@ -2,9 +2,25 @@
 
 Free tools and strategy to analyze viral TikTok/Reels, understand what works, and post your own content.
 
+**This workflow is built for:** personal account, girl posting lip syncs + fit checks, goal is more views and going viral.
+
+---
+
+## How the TikTok Algorithm Works in 2026 (Know This First)
+
+- You need **70%+ video completion rate** to go viral — people must watch most of your video
+- The **first 3 seconds** decide everything — if they don't stop scrolling, it's over
+- TikTok pushes a video to a small batch first, and if it performs well (watches, likes, shares, saves) it pushes to a bigger batch
+- **Saves and shares** are the most powerful signals — they tell TikTok your content is worth keeping/spreading
+- Post **3–5 times a week** consistently — the algorithm learns your style and rewards consistency
+- Best days: **Tuesday–Thursday**, afternoon/evening
+- Replying to comments fast after posting boosts your video in the first hour
+
 ---
 
 ## Step 1 — Find Trending Sounds
+
+Do this **before filming** — build your video around the sound, not the other way around.
 
 **TikTok Creative Center** — no account needed
 - Shows top trending sounds, hashtags, creators right now
@@ -14,62 +30,121 @@ Free tools and strategy to analyze viral TikTok/Reels, understand what works, an
 
 **Tokchart** — no account needed
 - Top trending audio today, fastest rising sounds, monthly charts
-- Trending hashtags with view counts
+- Look for sounds that are **rising fast but not yet saturated** — get on them early
 - https://tokchart.com
+
+**In the TikTok app (free, no tools needed)**
+- Search your niche keyword → tap Sounds tab → scroll sounds labeled "Popular"
+- Search "viral sound" → tap Sounds tab → use what's trending this week
 
 ---
 
 ## Step 2 — Find Viral Videos in Your Niche
 
-- Open TikTok app
-- Search your niche keyword
-- Filter by **Most Viewed**
-- Note the top 5–10 videos — these are what you'll analyze
+Search these on TikTok and filter by Most Viewed:
+- `#fitcheck` `#outfitcheck` `#OOTD` `#fitcheckvibes`
+- `lipsync` `lip sync` `lipsync trend`
+- Look at accounts with similar vibes to yours and check their most viewed videos
+
+Note the top 5–10 videos. These are what you'll reverse-engineer.
 
 ---
 
 ## Step 3 — Analyze Viral Videos
 
+For each viral video you find, answer:
+- What happens in the **first 2 seconds**? (this is the hook)
+- What **sound** is used?
+- What **hashtags** are in the caption?
+- How **long** is the video?
+- What is the video **actually doing** — transition, reveal, reaction, vibe?
+- Why would someone **watch it again or save it**?
+
 **Wallo.io TikTok Analyzer** — free, no account
-- Paste any TikTok URL
-- Get breakdown of: hook, structure, pacing, content strategy
+- Paste any TikTok URL and get a full breakdown automatically
 - https://www.wallo.io/tiktok-analyzer
 
 **Toklytics** — free Chrome extension, no login
-- Install in Chrome
-- Shows engagement rate + viral score on any TikTok profile as you browse
-- Runs locally, no data collected
+- Shows engagement rate + viral score on any profile as you browse
 - https://chromewebstore.google.com/detail/toklytics-free-tiktok-ana/iknecpfjibbceneaacpmgkgffoniadoi
 
 **Claude (already free)**
-- Paste any viral video's caption, hashtags, description or describe what the video does
-- Ask Claude to break down why it works and how to replicate the strategy
-- No cost, already available
+- Paste the caption, hashtags, or describe what the video does
+- Ask: "why does this video go viral and how do I make my own version?"
 
 ---
 
 ## Step 4 — Track Trending Hashtags
 
 **Hootsuite Trending Hashtags** — free, no account
-- Real-time snapshot of trending hashtags across platforms
 - https://www.hootsuite.com/trending-hashtags
 
+**Core hashtags for your niche (use 3–5 per video, mix big + small):**
+
+Fit check:
+- `#fitcheck` `#outfitcheck` `#OOTD` `#outfitinspo` `#fashiontiktok`
+- `#fitcheckvibes` `#ootdglow` `#streetwear` `#fashioninspo`
+
+Lip sync:
+- `#lipsync` `#lipsyncing` `#lipsynchallenge`
+- Add the sound name as a hashtag if it's trending
+
+General reach:
+- `#fyp` `#foryoupage` `#viral`
+- Don't overuse #fyp alone — pair it with niche-specific tags
+
 ---
 
-## Step 5 — Plan Your Content
+## Step 5 — How to Film Each Content Type
 
-Using what you found in steps 1–4, answer these before filming:
-- What is the hook in the first 1–3 seconds?
-- What trending sound are you using?
-- What hashtags are trending in your niche?
-- What is the video actually doing (tutorial, reaction, POV, story)?
-- How long are the top viral videos in your niche?
+### Lip Sync Videos — What Makes Them Go Viral
 
-Bring this to Claude to build a full content plan.
+- **Match the energy of the sound exactly** — your face, expressions, and movement must fit the vibe of the audio
+- **Exaggerate your expressions** — the camera compresses everything, overdo it
+- **Hook in the first second:** start mid-expression or mid-action, not standing still waiting for the sound to start
+- **Look directly at the camera** — eye contact creates connection and stops the scroll
+- **Add on-screen text** that teases what's about to happen (creates curiosity = people watch to the end)
+- Keep it **under 15 seconds** unless the sound naturally demands longer
+- **Rewatchability trick:** end the video exactly when the best part of the sound hits so people loop it
+
+### Fit Check Videos — What Makes Them Go Viral
+
+- **The reveal is everything** — start with a before/casual shot, then cut to the full fit
+- Use **transition hooks**: movement-based cuts (spin, step forward, hand covers lens) synced to the beat drop
+- **Show the full outfit head to toe** — don't cut off shoes
+- **Add text overlay** with something that builds curiosity: "rate my fit", "was this too much?", "she said I was overdressed"
+- **Film in good lighting** — natural light, or ring light facing you, not behind you
+- **Short videos win**: 7–15 seconds is the sweet spot for fit checks
+- **Sound choice matters more than the outfit** — a fit check on a trending sound gets 10x the push
 
 ---
 
-## Step 6 — Post and Schedule
+## Step 6 — Content Plan (Post 3–5x a Week)
+
+Run this weekly cycle:
+
+| Day | Action |
+|-----|--------|
+| Monday | Check TikTok Creative Center + Tokchart for new trending sounds |
+| Monday | Find 2–3 viral videos in your niche, analyze with Wallo.io or Claude |
+| Tuesday | Film 2–3 videos based on what you found |
+| Wednesday | Post video 1 (best one first) |
+| Thursday | Post video 2 |
+| Friday | Post video 3 |
+| Weekend | Reply to all comments, check what performed, note what to improve |
+
+---
+
+## Step 7 — After You Post (First Hour Matters Most)
+
+- Reply to **every comment** within the first hour
+- Ask a question in your caption to encourage comments (more comments = more push)
+- Share to your Instagram Stories to drive cross-platform views
+- Don't delete and repost — it resets all momentum
+
+---
+
+## Step 8 — Schedule and Post
 
 **BrightBean Studio** — open source, self-hosted, free forever
 - Schedule and post to TikTok, Instagram, and more
@@ -82,13 +157,16 @@ Bring this to Claude to build a full content plan.
 
 ---
 
-## Summary
+## Full Summary
 
-| Step | Tool | Cost |
-|------|------|------|
-| Find trending sounds | TikTok Creative Center, Tokchart | Free |
-| Find viral videos | TikTok app (Most Viewed filter) | Free |
-| Analyze videos | Wallo.io, Toklytics, Claude | Free |
-| Track hashtags | Hootsuite Trending Hashtags | Free |
-| Plan content | Claude | Free |
-| Post & schedule | BrightBean Studio or Mixpost | Free (self-hosted) |
+| Step | What to do | Tool | Cost |
+|------|-----------|------|------|
+| Know the algorithm | Read the rules above | — | Free |
+| Find trending sounds | Before filming, find rising sounds | TikTok Creative Center, Tokchart | Free |
+| Find viral videos | Search niche hashtags, filter Most Viewed | TikTok app | Free |
+| Analyze them | Break down hook, sound, hashtags, format | Wallo.io, Toklytics, Claude | Free |
+| Track hashtags | Find what's trending this week | Hootsuite, TikTok Creative Center | Free |
+| Film with purpose | Use the lip sync / fit check rules above | — | Free |
+| Post consistently | 3–5x a week, Tues–Thurs best | — | Free |
+| Engage fast | Reply to comments in first hour | — | Free |
+| Schedule posts | Plan and auto-post | BrightBean Studio or Mixpost | Free (self-hosted) |
