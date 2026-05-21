@@ -146,14 +146,57 @@ Run this weekly cycle:
 
 ## Step 8 — Schedule and Post
 
+**TikTokAutoUploader** (haziq-exe) — best option, updated April 2026
+- Playwright-based Python tool specifically built for TikTok
+- Upload videos with real TikTok sounds — search by name or pull from your favourites
+- Adds proper clickable hashtags (not just text)
+- Schedule uploads up to 10 days in advance
+- Auto-solves TikTok captchas
+- Install: `pip install tiktokautouploader`
+- https://github.com/haziq-exe/TikTokAutoUploader
+
 **BrightBean Studio** — open source, self-hosted, free forever
-- Schedule and post to TikTok, Instagram, and more
-- No subscription, no per-seat fees
+- Multi-platform (TikTok + Instagram + more)
+- Good if you want a visual dashboard to manage posts
 - https://github.com/brightbeanxyz/brightbean-studio
 
 **Mixpost** — open source, self-hosted, free forever
 - Schedule posts, track analytics
 - https://mixpost.app
+
+---
+
+## AI-Powered Analysis Tools (ViralFlow Automation)
+
+These are the tools powering the automated ViralFlow system being built (see VIRALFLOW_PRD.md).
+Use these manually now, or let the automated system run them for you once built.
+
+### For Scraping Trends + Sounds
+**PyTok** — open source Playwright-based TikTok scraper
+- Gets hashtag feeds, video metadata, sound data
+- https://github.com/networkdynamics/pytok
+
+**TikTok-Api (davidteather)** — unofficial Python API wrapper
+- Trending content, hashtag feeds, video data
+- https://github.com/davidteather/TikTok-Api
+
+### For Video Analysis (Vision AI)
+**Qwen3 VL 32B via Ollama Pro**
+- Best local vision model for dynamic video, expressions, text overlays
+- Matches Gemini 2.5 Pro on visual benchmarks
+- Used by Video Spy (analyze viral videos) and Video Coach (critique yours)
+
+**Kimi K2.5 / K2.6 via Ollama Pro**
+- Used for all text tasks — generating captions, ranking hashtags, pattern analysis
+- Saves Qwen3 VL quota for vision-only tasks
+
+### Key Research Findings to Know
+- **Tokchart is more reliable than TikTok direct for sound data** — TikTok's UMG dispute
+  caused audio metadata fields to return empty. Tokchart scrapes independently.
+- **Single IP scraping gets blocked within minutes** — the automated tools handle this
+  with randomised delays and Playwright browser sessions
+- **TikTok's anti-bot measures update every 4–8 weeks** — always use browser-based
+  tools (Playwright), never raw HTTP requests
 
 ---
 
@@ -169,4 +212,5 @@ Run this weekly cycle:
 | Film with purpose | Use the lip sync / fit check rules above | — | Free |
 | Post consistently | 3–5x a week, Tues–Thurs best | — | Free |
 | Engage fast | Reply to comments in first hour | — | Free |
-| Schedule posts | Plan and auto-post | BrightBean Studio or Mixpost | Free (self-hosted) |
+| Schedule + post | Auto-upload with real sounds + hashtags | TikTokAutoUploader | Free |
+| Automated analysis | Run ViralFlow scripts for daily brief | See VIRALFLOW_PRD.md | Free (Ollama Pro) |
