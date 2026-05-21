@@ -4,8 +4,8 @@
 (lip syncs + fit checks) go viral consistently — by finding trends, analyzing viral
 videos with a vision model, and coaching your own content before you post.
 
-**Powered by:** Python, Playwright, yt-dlp, Claude (vision + AI), n8n (optional).
-**Cost:** $0 forever. Everything runs on your own machine.
+**Powered by:** Python, Playwright, yt-dlp, Ollama Pro (Qwen3 VL 32B + Kimi K2.5/K2.6), n8n (optional).
+**Cost:** $0 beyond existing Ollama Pro subscription. Everything runs locally.
 
 ---
 
@@ -70,7 +70,7 @@ Caption Templates (Claude-generated, ready to copy):
 ```
 
 **File:** `workflow/trend_radar.py`
-**Tools:** Playwright (scraping), Claude (ranking + caption writing)
+**Tools:** Playwright (scraping), Kimi K2.5/K2.6 via Ollama Pro (ranking + caption writing)
 
 ---
 
@@ -107,7 +107,7 @@ AVOID (already peaked):
 ```
 
 **File:** `workflow/sound_scout.py`
-**Tools:** Playwright (scraping Tokchart + TikTok Creative Center), Claude (filtering + ranking)
+**Tools:** Playwright (scraping Tokchart + TikTok Creative Center), Kimi K2.5/K2.6 via Ollama Pro (filtering + ranking)
 
 ---
 
@@ -141,7 +141,7 @@ Recommended schedule this week:
 ```
 
 **File:** `workflow/post_timer.py`
-**Tools:** Playwright (scraping viral video timestamps), Claude (pattern analysis)
+**Tools:** Playwright (scraping viral video timestamps), Kimi K2.5/K2.6 via Ollama Pro (pattern analysis)
 
 ---
 
@@ -152,10 +152,12 @@ and tells you exactly what the video is doing and how to make your own version o
 
 **How it works:**
 1. `yt-dlp` downloads the video from the TikTok URL (free, open source)
-2. Python extracts key frames at: 0s, 1s, 2s, 3s, midpoint, end
-3. Claude Vision receives the frames + audio transcript (via Whisper if available,
-   or Claude reads captions if present)
-4. Claude returns a fully structured breakdown
+2. Python extracts **3 key frames only** (0s, midpoint, final frame) — keeps Ollama Pro usage efficient
+3. Qwen3 VL 32B via Ollama Pro receives the frames — best model for dynamic video + text overlay understanding
+4. Returns a fully structured breakdown
+
+**Usage note:** 3 frames ≈ ~4,000 image tokens per analysis. Keeps daily usage manageable on Pro plan.
+Backup model if Qwen3 VL hits limits: **Llama 4 Scout** (natively multimodal, next best option).
 
 **Output (example):**
 ```
@@ -199,7 +201,7 @@ HOW TO MAKE YOUR VERSION:
 ```
 
 **File:** `workflow/video_spy.py`
-**Tools:** yt-dlp (download), Python (frame extraction), Claude Vision (analysis)
+**Tools:** yt-dlp (download), Python (frame extraction), Qwen3 VL 32B via Ollama Pro (vision analysis)
 
 ---
 
@@ -210,8 +212,8 @@ you specific, actionable feedback so you don't post something that won't perform
 
 **How it works:**
 1. You provide path to your video file (or upload via simple local UI)
-2. Same frame extraction pipeline as Video Spy
-3. Claude Vision analyzes YOUR video — but now in critique mode
+2. Same 3-frame extraction pipeline as Video Spy (usage efficient)
+3. Qwen3 VL 32B analyzes YOUR video in critique mode via Ollama Pro
 4. Compared against patterns found from viral videos in your niche
 
 **Output (example):**
@@ -249,7 +251,7 @@ ESTIMATED IMPACT OF FIXES: could increase completion rate by ~30%
 ```
 
 **File:** `workflow/video_coach.py`
-**Tools:** Python (frame extraction), Claude Vision (critique)
+**Tools:** Python (frame extraction), Qwen3 VL 32B via Ollama Pro (vision critique)
 
 ---
 
@@ -271,6 +273,21 @@ automatically every morning at 9 AM.
 
 ---
 
+## AI Model Stack
+
+| Model | Used For | Why |
+|-------|---------|-----|
+| **Qwen3 VL 32B** | Video Spy, Video Coach (vision) | Best for dynamic video, text overlays, expressions — matches Gemini 2.5 Pro on visual benchmarks |
+| **Kimi K2.5 / K2.6** | Trend Radar, Sound Scout, Post Timer, captions | Best text/reasoning model, natively multimodal, saves vision quota for Qwen3 VL |
+| **Llama 4 Scout** | Backup for vision if Qwen3 VL hits limits | Natively multimodal, strong general vision |
+| **Llama 3.2 Vision 90B** | Secondary backup | Older but solid dedicated vision model |
+| **Llama 3.2 Vision 11B** | Light/quick frame descriptions only | Use sparingly |
+| ~~Granite 3.2 Vision~~ | ~~Skip~~ | Enterprise PDF/document model — not trained for social media content |
+
+All models accessed via **Ollama Pro** (existing subscription, no extra cost).
+
+---
+
 ## Tech Stack
 
 | Tool | Purpose | Cost |
@@ -278,7 +295,7 @@ automatically every morning at 9 AM.
 | Python 3 | Core scripting | Free |
 | Playwright | Scrape TikTok Creative Center, Tokchart | Free |
 | yt-dlp | Download TikTok videos for analysis | Free |
-| Claude (via Claude Code) | Vision analysis + AI reasoning | Already have |
+| Ollama Pro | Run all AI models (Qwen3 VL, Kimi K2.5) | Already subscribed |
 | n8n (optional) | Automate daily brief scheduling | Free (self-hosted) |
 | cron / Task Scheduler | Run daily brief automatically | Free (built-in OS) |
 
