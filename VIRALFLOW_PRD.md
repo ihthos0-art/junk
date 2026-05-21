@@ -275,16 +275,33 @@ automatically every morning at 9 AM.
 
 ## AI Model Stack
 
-| Model | Used For | Why |
-|-------|---------|-----|
-| **Qwen3 VL 32B** | Video Spy, Video Coach (vision) | Best for dynamic video, text overlays, expressions — matches Gemini 2.5 Pro on visual benchmarks |
-| **Kimi K2.5 / K2.6** | Trend Radar, Sound Scout, Post Timer, captions | Best text/reasoning model, natively multimodal, saves vision quota for Qwen3 VL |
-| **Llama 4 Scout** | Backup for vision if Qwen3 VL hits limits | Natively multimodal, strong general vision |
-| **Llama 3.2 Vision 90B** | Secondary backup | Older but solid dedicated vision model |
-| **Llama 3.2 Vision 11B** | Light/quick frame descriptions only | Use sparingly |
-| ~~Granite 3.2 Vision~~ | ~~Skip~~ | Enterprise PDF/document model — not trained for social media content |
+### Vision Models (Video Spy + Video Coach)
 
-All models accessed via **Ollama Pro** (existing subscription, no extra cost).
+**Qwen3 VL 32B** is the primary vision model — runs two ways depending on speed needs:
+
+| Mode | How | Speed | Cost |
+|------|-----|-------|------|
+| **Local** | `ollama pull qwen3-vl:32b` — runs on your 128GB unified memory at Q8 GGUF + MTP | Slower (~34–36 GB used, ~86 GB free) | Free forever |
+| **Cloud** | Ollama Pro — same model, runs on cloud GPUs | Faster | Uses Pro quota |
+
+Use **local** when you're not in a rush (overnight analysis, batch runs).
+Use **cloud** when you need results quickly (filming today, need feedback now).
+
+Config in `config.py` lets you switch with one line:
+```python
+VISION_MODE = "local"   # or "cloud"
+```
+
+### Full Model Table
+
+| Model | Used For | Mode |
+|-------|---------|------|
+| **Qwen3 VL 32B** | Video Spy, Video Coach (vision) | Local or Cloud |
+| **Kimi K2.5 / K2.6** | Trend Radar, Sound Scout, Post Timer, captions | Cloud (text only — fast, low quota) |
+| **Llama 4 Scout** | Backup vision if Qwen3 VL hits cloud limits | Cloud |
+| **Llama 3.2 Vision 90B** | Secondary vision backup | Cloud |
+| **Llama 3.2 Vision 11B** | Quick/light frame descriptions only | Local or Cloud |
+| ~~Granite 3.2 Vision~~ | ~~Skip~~ | Enterprise PDF model — wrong use case |
 
 ---
 

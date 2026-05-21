@@ -181,14 +181,17 @@ Use these manually now, or let the automated system run them for you once built.
 - https://github.com/davidteather/TikTok-Api
 
 ### For Video Analysis (Vision AI)
-**Qwen3 VL 32B via Ollama Pro**
-- Best local vision model for dynamic video, expressions, text overlays
+**Qwen3 VL 32B — two ways to run**
+- Best vision model for dynamic video, expressions, text overlays, on-screen text
 - Matches Gemini 2.5 Pro on visual benchmarks
 - Used by Video Spy (analyze viral videos) and Video Coach (critique yours)
+- **Local:** `ollama pull qwen3-vl:32b` — runs on 128GB unified memory at Q8 + MTP, free forever, slower
+- **Cloud:** Ollama Pro — faster, uses quota
+- Switch between them in `config.py` with one line (`VISION_MODE = "local"` or `"cloud"`)
 
 **Kimi K2.5 / K2.6 via Ollama Pro**
 - Used for all text tasks — generating captions, ranking hashtags, pattern analysis
-- Saves Qwen3 VL quota for vision-only tasks
+- Text only, low quota usage, keeps Qwen3 VL quota for vision tasks
 
 ### Key Research Findings to Know
 - **Tokchart is more reliable than TikTok direct for sound data** — TikTok's UMG dispute
