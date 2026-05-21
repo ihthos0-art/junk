@@ -294,10 +294,55 @@ All models accessed via **Ollama Pro** (existing subscription, no extra cost).
 |------|---------|------|
 | Python 3 | Core scripting | Free |
 | Playwright | Scrape TikTok Creative Center, Tokchart | Free |
+| PyTok (networkdynamics/pytok) | Playwright-based TikTok scraper — borrow for Modules 1, 2, 3 | Free |
+| TikTokAutoUploader (haziq-exe) | Posting + scheduling with real sounds + hashtags | Free |
 | yt-dlp | Download TikTok videos for analysis | Free |
+| ffmpeg / opencv-python | Extract frames from videos | Free |
 | Ollama Pro | Run all AI models (Qwen3 VL, Kimi K2.5) | Already subscribed |
-| n8n (optional) | Automate daily brief scheduling | Free (self-hosted) |
 | cron / Task Scheduler | Run daily brief automatically | Free (built-in OS) |
+
+---
+
+## Existing Open Source Projects We Use
+
+Rather than building everything from scratch, we use and adapt these proven projects:
+
+### TikTokAutoUploader — haziq-exe (Updated April 2026)
+- GitHub: https://github.com/haziq-exe/TikTokAutoUploader
+- Replaces Module 6 (posting/scheduling) entirely
+- Handles: uploading videos, adding real TikTok sounds (search by name or from favourites),
+  clickable hashtags, scheduling up to 10 days out
+- Auto-solves TikTok captchas
+- Playwright-based, actively maintained
+
+### PyTok — networkdynamics
+- GitHub: https://github.com/networkdynamics/pytok
+- Playwright-based TikTok scraper
+- We borrow its scraping patterns for Modules 1, 2, 3
+- Handles hashtag feeds, video metadata, sound data
+
+### TikTok-Api — davidteather
+- GitHub: https://github.com/davidteather/TikTok-Api
+- Unofficial Python API wrapper
+- Fallback data source for trending content and hashtag feeds
+
+---
+
+## Important Technical Notes (From Research)
+
+**TikTok blocks scrapers fast**
+- Single IP gets blocked within minutes
+- Anti-bot measures update every 4–8 weeks
+- Solution: add randomised delays in all scrapers, use Playwright (not raw HTTP)
+
+**Scrape Tokchart for sounds, not TikTok directly**
+- Since TikTok's dispute with Universal Music Group, audio metadata from TikTok
+  often returns empty fields
+- Tokchart is more reliable for sound trend data
+
+**Browser-based only**
+- All scraping must use Playwright — static HTTP requests get blocked immediately
+- PyTok and TikTokAutoUploader both handle this correctly
 
 ---
 
@@ -305,15 +350,30 @@ All models accessed via **Ollama Pro** (existing subscription, no extra cost).
 
 ```
 workflow/
-├── trend_radar.py       # Module 1
-├── sound_scout.py       # Module 2
-├── post_timer.py        # Module 3
-├── video_spy.py         # Module 4
-├── video_coach.py       # Module 5
-├── daily_brief.sh       # Orchestrator
-├── requirements.txt     # Python dependencies
-└── config.py            # Your niche settings (region, content type)
+├── trend_radar.py           # Module 1 — hashtags + captions (borrows PyTok patterns)
+├── sound_scout.py           # Module 2 — sounds from Tokchart (more reliable than TikTok direct)
+├── post_timer.py            # Module 3 — post timing from viral video timestamps
+├── video_spy.py             # Module 4 — built from scratch (yt-dlp + ffmpeg + Qwen3 VL)
+├── video_coach.py           # Module 5 — built from scratch (same pipeline, critique mode)
+├── daily_brief.sh           # Orchestrator — runs Modules 1+2+3, outputs daily_brief.md
+├── requirements.txt         # Python dependencies
+└── config.py                # Your niche settings (region, content type, keywords)
 ```
+
+**TikTokAutoUploader** is installed separately as a pip package — not inside this folder.
+
+---
+
+## What You Build vs What You Use
+
+| Module | Approach | Effort |
+|--------|---------|--------|
+| Trend Radar | Build — adapt PyTok scraping patterns | Medium |
+| Sound Scout | Build — scrape Tokchart with Playwright | Low |
+| Post Timer | Build — scrape video timestamps via Playwright | Medium |
+| Video Spy | Build from scratch — yt-dlp + ffmpeg + Qwen3 VL | High |
+| Video Coach | Build from scratch — same as Video Spy, critique mode | Low (reuses Video Spy) |
+| Posting/Scheduling | **Use TikTokAutoUploader directly** | Zero — already built |
 
 ---
 
@@ -332,9 +392,10 @@ Everything else is automatic.
 ## Build Order
 
 1. `requirements.txt` + `config.py` — foundation
-2. Module 1: Trend Radar — most immediately useful
-3. Module 2: Sound Scout — second most useful
-4. Module 4: Video Spy — highest impact (vision analysis)
-5. Module 5: Video Coach — depends on Video Spy pipeline
-6. Module 3: Post Timer — scraping-heavy, build last
-7. `daily_brief.sh` — ties 1+2+3 together
+2. Install TikTokAutoUploader — test it posts correctly first
+3. Module 2: Sound Scout — scrape Tokchart (simplest scraper, good warm-up)
+4. Module 1: Trend Radar — hashtags + Kimi K2.5 caption generation
+5. Module 3: Post Timer — scrape viral video timestamps
+6. Module 4: Video Spy — yt-dlp + ffmpeg + Qwen3 VL (most complex, highest value)
+7. Module 5: Video Coach — reuses Video Spy pipeline in critique mode
+8. `daily_brief.sh` — ties Modules 1+2+3 together, auto-runs via cron
