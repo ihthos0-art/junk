@@ -1,0 +1,46 @@
+# ViralFlow — Python Dependencies
+# Install: pip install -r requirements.txt
+
+# Core
+pydantic>=2.0
+python-dotenv>=1.0
+keyring>=24.0
+cryptography>=42.0
+
+# Scraping
+playwright>=1.40
+pytest-playwright>=0.4
+curl-cffi>=0.6
+
+# Video / Audio
+yt-dlp>=2024.5
+ffmpeg-python>=0.2
+opencv-python>=4.9
+librosa>=0.10
+faster-whisper>=1.0
+pyscenedetect>=0.6
+pyyaml>=6.0
+
+# AI / LLM
+ollama>=0.3
+
+# Data
+tiktokautouploader>=4.0  # haziq-exe
+
+# UI
+gradio>=4.0
+
+# Utils
+requests>=2.31
+aiohttp>=3.9
+asyncio-throttle>=1.0
+pillow>=10.0
+numpy>=1.26
+
+# Testing
+pytest>=8.0
+pytest-asyncio>=0.23
+pytest-mock>=3.12
+
+# Optional: CapCut bridge
+capcut-cli>=0.1; sys_platform != "linux"

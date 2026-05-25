@@ -1,0 +1,50 @@
+template: fit_check
+description: "Fit-check / outfit reveal template with beat-sync zooms and hook text."
+resolution: [1080, 1920]
+
+cuts:
+  - type: silence_remove
+    threshold: -35dB
+    min_duration: 0.3s
+  - type: trim_start
+    max_dead_air: 0.5s
+
+overlays:
+  - type: hook_text
+    text: "{{hook_text}}"
+    position: [center, upper_third]
+    font: MontserratBold
+    color: "#FFFFFF"
+    stroke: "#000000"
+    size: 40
+    appear_at: 0.0s
+    duration: 3.0s
+
+effects:
+  - type: beat_drop_zoom
+    trigger: first_beat_drop
+    magnitude: 1.15
+    duration: 0.3s
+
+transitions:
+  - type: xfade
+    name: smoothleft
+    duration: 0.3s
+    trigger: outfit_reveal
+
+captions:
+  style: tiktok_brainrot
+  word_by_word: true
+  font: MontserratBold
+  color: "#FFFFFF"
+  stroke: "#000000"
+  position: [center, lower_safe_zone]
+
+audio:
+  duck_during_speech: true
+  normalize: -14 LUFS
+
+output:
+  crf: 23
+  maxrate: 4M
+  fps: 30
